@@ -1,0 +1,116 @@
+appId: com.payslick.app
+---
+- evalScript: ${console.log('hello world')}
+# Create random ID
+# Generate a South African test ID number
+
+- evalScript: |
+    ${output.saID = (function() {
+      var year = String(Math.floor(Math.random() * 100)).padStart(2, '0');
+      var month = String(Math.floor(Math.random() * 12) + 1).padStart(2, '0');
+      var day = String(Math.floor(Math.random() * 28) + 1).padStart(2, '0');
+
+      var dob = year + month + day;
+      var genderSeq = String(Math.floor(Math.random() * 10000)).padStart(4, '0');
+      var citizenship = '0';
+      var race = '8';
+
+      // First 12 digits
+      var base = dob + genderSeq + citizenship + race;
+
+      var sum = 0;
+      var doubleDigit = true;
+
+      // Calculate Luhn checksum
+      for (var i = base.length - 1; i >= 0; i--) {
+        var digit = parseInt(base.charAt(i), 10);
+
+        if (doubleDigit) {
+          digit *= 2;
+
+          if (digit > 9) {
+            digit -= 9;
+          }
+        }
+
+        sum += digit;
+        doubleDigit = !doubleDigit;
+      }
+
+      var checkDigit = (10 - (sum % 10)) % 10;
+
+      return base + checkDigit;
+    })()}
+
+
+# 1. Run the UI Flow
+- launchApp
+
+- tapOn: "Skip"
+- tapOn: "Sign up"
+- tapOn: "Sign up"
+- tapOn: "John"
+- inputText: ${faker.name().firstName()}
+- tapOn: "Doe, Last name is required"
+- inputText: ${faker.name().lastName()}
+- tapOn: "e.g. sipho_m, Username is required"
+- inputText: ${faker.internet().username()}
+- tapOn: "082 123 4567, Mobile number is required"
+- inputText: ${'082' + faker.number().digits(7)}
+- pressKey: Tab
+
+#2 . 
+# 3. Tap the ID field ONCE and input the generated ID
+- tapOn: "13-digit identification number, ID number is required"
+- inputText: ${output.saID}
+- pressKey: Tab
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# 4. Email Fields
+- evalScript: ${output.randomEmail = faker.internet().emailAddress()}
+- tapOn: "name@example.com, Email is required"
+- inputText: "${output.randomEmail}"
+- pressKey: Tab
+- tapOn: "Verify your email, Email is required"
+- inputText: "${output.randomEmail}"
+- pressKey: Tab
+- evalScript: ${console.log(output.randomEmail)}
+
+
+#5. Password
+
+- tapOn: "Create a password, Password is required"
+- inputText: "P@ssword2027"
+- pressKey: Tab
+- pressKey: Tab
+- tapOn: "Re-enter your password, Password is required"
+- inputText: "P@ssword2027"
+- pressKey: Tab
+- pressKey: Tab
+- tapOn: "Create Account"
+
+
+
+
+
